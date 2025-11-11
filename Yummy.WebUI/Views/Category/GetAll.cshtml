@@ -1,0 +1,51 @@
+﻿@model List<Yummy.WebUI.Dtos.Category.CategoryDto>
+
+@{
+    ViewData["Title"] = "GetAll";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+    var count = 0;
+}
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Kategoriler</h4>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Kategori Adı</th>
+                                    <th scope="col">Güncelle</th>
+                                    <th scope="col">Sil</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    count++;
+                                    <tr>
+                                        <th scope="row">@count</th>
+                                        <td>@item.Name </td>
+                                        <td><a asp-action="Update" asp-route-id="@item.CategoryId" class="btn btn-success">Güncelle</a></td>
+                                        <td><a href="/Category/Delete/@item.CategoryId/" class="btn btn-danger">Sil</a></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        <td>
+                            <form action="/Category/Add" method="post">
+                                <button type="submit" class="btn btn-info">Kategori Ekle</button>
+                                </form>
+                        </td>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

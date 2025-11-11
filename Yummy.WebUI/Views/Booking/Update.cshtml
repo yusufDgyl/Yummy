@@ -1,0 +1,57 @@
+﻿@model Yummy.WebUI.Dtos.Booking.UpdateBookingDto
+
+@{
+    ViewData["Title"] = "Update";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Rezervasyon Bilgilerini Güncelle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="Update" method="post">
+                            <input type="hidden" asp-for="BookingId" />
+                            <label>İsim Soyisim</label>
+                            <input type="text" asp-for="NameSurname" class="form-control" />
+                            <br />
+                            <label>Email</label>
+                            <input type="text" asp-for="Email" class="form-control" />
+                            <br />
+                            <label>Telefon Numarası</label>
+                            <input type="tel" asp-for="Phone" class="form-control" />
+                            <br />
+                            <label>Rezervasyon Tarihi</label>
+                            <input type="date" asp-for="BookingDate" class="form-control" />
+                            <br />
+                            <label>Rezervasyon Saati</label>
+                            <input type="time" asp-for="BookingTime" class="form-control" />
+                            <br />
+                            <label>Kişi Sayısı</label>
+                            <input type="number" asp-for="CountOfPeople" class="form-control" />
+                            <br />
+                            <label>Misafir Mesajı</label>
+                            <input type="text" asp-for="Message" class="form-control" />
+                            <br />
+                            <label>Rezervasyon Durumu</label>
+                            <input type="text" asp-for="BookingStatus" class="form-control" />
+                            <br />
+                            <button type="submit" class="btn btn-success">Rezervasyon Bilgilerini Güncelle</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+

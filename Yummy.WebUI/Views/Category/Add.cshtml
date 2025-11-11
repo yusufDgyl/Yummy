@@ -1,0 +1,33 @@
+﻿@model Yummy.WebUI.Dtos.Category.AddCategoryDto
+
+@{
+    ViewData["Title"] = "Add";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Kategori Ekle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            <label>Kategori Adı</label>
+                            <input type="text" asp-for="Name" class="form-control" />
+                            <br />
+                            <button class="btn btn-primary">Kategori Oluştur</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+

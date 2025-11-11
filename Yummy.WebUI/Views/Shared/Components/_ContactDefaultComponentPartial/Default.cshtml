@@ -1,0 +1,49 @@
+﻿@model List<Yummy.WebUI.Dtos.Contact.ContactDto>
+
+<div class="mb-5">
+    <iframe style="width: 100%; height: 400px;" src="@Model[0].MapLocation" frameborder="0" allowfullscreen=""></iframe>
+</div><!-- End Google Maps -->
+
+<div class="row gy-4">
+
+    <div class="col-md-6">
+        <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="200">
+            <i class="icon bi bi-geo-alt flex-shrink-0"></i>
+            <div>
+                <h3>Adres</h3>
+                <p>@Model[0].Address</p>
+            </div>
+        </div>
+    </div><!-- End Info Item -->
+
+    <div class="col-md-6">
+        <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="300">
+            <i class="icon bi bi-telephone flex-shrink-0"></i>
+            <div>
+                <h3>Telefon Numarası</h3>
+                <p>@Model[0].Phone</p>
+            </div>
+        </div>
+    </div><!-- End Info Item -->
+
+    <div class="col-md-6">
+        <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="400">
+            <i class="icon bi bi-envelope flex-shrink-0"></i>
+            <div>
+                <h3>Email</h3>
+                <p>@Model[0].Email</p>
+            </div>
+        </div>
+    </div><!-- End Info Item -->
+
+    <div class="col-md-6">
+        <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="500">
+            <i class="icon bi bi-clock flex-shrink-0"></i>
+            <div>
+                <h3>Çalışma Saatleri<br></h3>
+                <p><strong>Pzt-Cmt:</strong> @Model[0].OpenHours <strong>Pazar:</strong> Kapalı</p>
+            </div>
+        </div>
+    </div><!-- End Info Item -->
+
+</div>

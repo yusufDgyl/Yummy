@@ -1,0 +1,51 @@
+﻿@model Yummy.WebUI.Dtos.YummyEvent.AddYummyEventDto
+
+@{
+	ViewData["Title"] = "Add";
+	Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="section">
+	<div class="section-body">
+		<div class="row">
+			<div class="col-12 col-md-12 col-lg-12">
+				<div class="card">
+					<div class="card-header">
+						<h4>Etkinlik Ekle</h4>
+					</div>
+					<div class="card-body">
+						<form method="post">
+							<label>Başlık</label>
+							<input type="text" asp-for="Title" class="form-control" />
+							<br />
+							<label>Açıklama</label>
+							<input type="text" asp-for="Description" class="form-control" />
+							<br />
+							<label>Etkinlik yapıldı mı</label>
+							<select asp-for="Status" class="form-control">
+								<option value="true">Evet</option>
+								<option value="false">Hayır</option>
+							</select>
+							<br />
+							<label>Fiyat</label>
+							<input type="text" asp-for="Price" class="form-control" />
+							<br />
+							<label>Görsel URL</label>
+							<input type="text" asp-for="ImageUrl" class="form-control" />
+							<br />
+							<button class="btn btn-primary">Etkinlik Ekle</button>
+						</form>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</section>
+
+
+
+
+
+
+

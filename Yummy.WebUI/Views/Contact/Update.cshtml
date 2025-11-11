@@ -1,0 +1,48 @@
+﻿@model Yummy.WebUI.Dtos.Contact.UpdateContactDto
+
+@{
+    ViewData["Title"] = "Update";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>İletişim Bilgilerini Güncelle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="Update" method="post">
+                            <input type="hidden" asp-for="ContactId" />
+                            <label>Lokasyon</label>
+                            <input type="text" asp-for="MapLocation" class="form-control" />
+                            <br />
+                            <label>Adres</label>
+                            <input type="text" asp-for="Address" class="form-control" />
+                            <br />
+                            <label>Email</label>
+                            <input type="text" asp-for="Email" class="form-control" />
+                            <br />
+                            <label>Telefon</label>
+                            <input type="text" asp-for="Phone" class="form-control" />
+                            <br />
+                            <label>Çalışma Saatleri</label>
+                            <input type="text" asp-for="OpenHours" class="form-control" />
+                            <br />
+                            <button type="submit" class="btn btn-success">İletişim Bilgilerini Güncelle</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+

@@ -1,0 +1,137 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+    @await Component.InvokeAsync("_HeadDefaultComponentPartial")
+
+<body class="index-page">
+
+    @await Component.InvokeAsync("_NavbarDefaultComponentPartial")
+
+    <main class="main">
+
+        <!-- Hero Section -->
+        @await Component.InvokeAsync("_FeatureDefaultComponentPartial")
+        <!-- /Hero Section -->
+        <!-- About Section -->
+        @await Component.InvokeAsync("_AboutDefaultComponentPartial")
+        <!-- /About Section -->
+        <!-- Why Us Section -->
+        @await Component.InvokeAsync("_InformationDefaultComponentPartial")
+        <!-- /Why Us Section -->
+        <!-- Stats Section -->
+        @await Component.InvokeAsync("_StatDefaultComponentPartial")
+        <!-- /Stats Section -->
+        <!-- Menu Section -->
+        @await Component.InvokeAsync("_MenuDefaultComponentPartial")
+        <!-- /Menu Section -->
+        <!-- Testimonials Section -->
+        @await Component.InvokeAsync("_TestimonialDefaultComponentPartial")        
+        <!-- /Testimonials Section -->
+        <!-- Events Section -->
+        @await Component.InvokeAsync("_YummyEventDefaultComponentPartial")
+        <!-- /Events Section -->
+        <!-- Chefs Section -->
+        @await Component.InvokeAsync("_ChefDefaultComponentPartial")
+        <!-- /Chefs Section -->
+        <!-- Book A Table Section -->
+        @await Component.InvokeAsync("_BookingDefaultComponentPartial")
+        <!-- Gallery Section -->
+        @await Component.InvokeAsync("_ImageDefaultComponentPartial")
+        <!-- Contact Section -->
+        <section id="contact" class="contact section">
+
+            <!-- Section Title -->
+            <div class="container section-title" data-aos="fade-up">
+                <h2>İletişim</h2>
+                <p><span class="description-title">İletişime Geç</span></p>
+            </div><!-- End Section Title -->
+
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+                @await Component.InvokeAsync("_ContactDefaultComponentPartial")
+
+                @await Component.InvokeAsync("_MessageDefaultComponentPartial")
+
+            </div>
+
+        </section><!-- /Contact Section -->
+
+    </main>
+
+    <footer id="footer" class="footer dark-background">
+
+        <div class="container">
+            <div class="row gy-3">
+                <div class="col-lg-3 col-md-6 d-flex">
+                    <i class="bi bi-geo-alt icon"></i>
+                    <div class="address">
+                        <h4>Adres</h4>
+                        <p>İstanbul</p>
+                        <p>Türkiye</p>
+                        <p></p>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6 d-flex">
+                    <i class="bi bi-telephone icon"></i>
+                    <div>
+                        <h4>İletişim</h4>
+                        <p>
+                            <strong>Telefon:</strong> <span>+30 555 555 55 55</span><br>
+                            <strong>Email:</strong> <span>info@example.com</span><br>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 d-flex">
+                    <i class="bi bi-clock icon"></i>
+                    <div>
+                        <h4>Çalışma Saatleri</h4>
+                        <p>
+                            <strong>Pzt-Cmt:</strong> <span>11:00 - 23:00</span><br>
+                            <strong>Pazar</strong>: <span>Kapalıyız</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h4>Bizi Takip Et</h4>
+                    <div class="social-links d-flex">
+                        <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    <!-- Vendor JS Files -->
+    <script src="/Yummy/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/Yummy/assets/vendor/php-email-form/validate.js"></script>
+    <script src="/Yummy/assets/vendor/aos/aos.js"></script>
+    <script src="/Yummy/assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="/Yummy/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="/Yummy/assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+    <!-- Main JS File -->
+    <script src="/Yummy/assets/js/main.js"></script>
+
+</body>
+
+</html>

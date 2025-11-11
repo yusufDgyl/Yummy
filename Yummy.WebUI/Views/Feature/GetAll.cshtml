@@ -1,0 +1,62 @@
+﻿@model List<Yummy.WebUI.Dtos.Feature.FeatureDto>
+
+@{
+	ViewData["Title"] = "GetAll";
+	Layout = "~/Views/AdminLayout/Index.cshtml";
+	var count = 0;
+
+}
+
+<section class="section">
+	<div class="section-body">
+		<div class="row">
+			<div class="col-12 col-md-12 col-lg-12">
+				<div class="card">
+					<div class="card-header">
+						<h4>Slogan</h4>
+					</div>
+					<div class="card-body">
+						<table class="table">
+							<thead>
+								<tr>
+									<th scope="col">#</th>
+									<th scope="col">Slogan Başlığı</th>
+									<th scope="col">Slogan Alt Başlığı</th>
+									<th scope="col">Açıklama</th>
+									<th scope="col">Görsel URL</th>
+									<th scope="col">Video URL</th>
+									<th scope="col">Güncelle</th>
+									<th scope="col">Sil</th>
+								</tr>
+							</thead>
+							<tbody>
+								@foreach (var item in Model)
+								{
+									count++;
+									<tr>
+										<th scope="row">@count</th>
+										<td>@item.Title </td>
+										<td>@item.SubTitle </td>
+										<td>@item.Description </td>
+										<td>@item.ImageUrl </td>
+										<td>@item.VideoUrl </td>
+										<td><a asp-action="Update" asp-route-id="@item.FeatureId" class="btn btn-success">Güncelle</a></td>
+										<td><a asp-action="Delete" asp-route-id="@item.FeatureId" class="btn btn-danger">Sil</a></td>
+									</tr>
+								}
+							</tbody>
+						</table>
+						<td>
+							@if (count == 0)
+							{
+								<a href="/Feature/Add" class="btn btn-info">Slogan Ekle</a>
+							}
+						</td>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+

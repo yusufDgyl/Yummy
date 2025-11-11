@@ -1,0 +1,55 @@
+﻿@model List<Yummy.WebUI.Dtos.About.AboutDto>
+
+@{
+	ViewData["Title"] = "GetAll";
+	Layout = "~/Views/AdminLayout/Index.cshtml";
+	int count = Model.Count;
+
+}
+
+
+
+<section class="section">
+	<div class="section-body">
+		<div class="row">
+			<div class="col-12 col-md-12 col-lg-12">
+				<div class="card">
+					<div class="card-header">
+						<h4>Hakkımızda Alanı</h4>
+					</div>
+					<div class="card-body">
+						<table class="table">
+							<thead>
+								<tr>
+									<th scope="col">Başlık</th>
+									<th scope="col">Açıklama</th>
+									<th scope="col">Güncelle</th>
+									<th scope="col">Sil</th>
+								</tr>
+							</thead>
+							<tbody>
+								@foreach (var item in Model)
+								{
+									<tr>
+										<td>@item.Title </td>
+										<td>@item.Description.Length > 50 ? @item.Description.Substring(0,20) : @item.Description </td>
+										<td><a asp-action="Update" asp-route-id="@item.AboutId" class="btn btn-success">Güncelle</a></td>
+										<td><a asp-action="Delete" asp-route-id="@item.AboutId" class="btn btn-danger">Sil</a></td>
+									</tr>
+								}
+							</tbody>
+						</table>
+						<td>
+							@if (count == 0)
+							{
+								<a href="/About/Add" class="btn btn-info">Hakkımızda Alanı Ekle</a>
+							}
+						</td>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+

@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Yummy.WebApi", "WebApplication1\Yummy.WebApi.csproj", "{D05AFF88-6911-4E94-8C12-23671808565B}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Yummy.WebUI", "Yummy.WebUI\Yummy.WebUI.csproj", "{C66DDA47-9036-4E9B-AF57-FD00485B48F6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ReadME", "ReadME", "{AB3FEAD4-8E75-45E2-8E6C-DCDACCA8DD7E}"
+	ProjectSection(SolutionItems) = preProject
+		ReadME.txt = ReadME.txt
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D05AFF88-6911-4E94-8C12-23671808565B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D05AFF88-6911-4E94-8C12-23671808565B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D05AFF88-6911-4E94-8C12-23671808565B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D05AFF88-6911-4E94-8C12-23671808565B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C66DDA47-9036-4E9B-AF57-FD00485B48F6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C66DDA47-9036-4E9B-AF57-FD00485B48F6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C66DDA47-9036-4E9B-AF57-FD00485B48F6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C66DDA47-9036-4E9B-AF57-FD00485B48F6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C170CEB4-5D00-4090-A91C-E41016AC3C46}
+	EndGlobalSection
+EndGlobal

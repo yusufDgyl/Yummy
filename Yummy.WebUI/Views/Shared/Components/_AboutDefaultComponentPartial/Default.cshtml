@@ -1,0 +1,45 @@
+﻿@model List<Yummy.WebUI.Dtos.About.AboutDto>
+
+<section id="about" class="about section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Hakkımızda<br></h2>
+        <p><span class="description-title">@Model[0].Title</span></p>
+    </div><!-- End Section Title -->
+
+    <div class="container">
+
+        <div class="row gy-4">
+            <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+                <img src="@Model[0].ImageUrl" class="img-fluid mb-4" alt="">
+                <div class="book-a-table">
+                    <h3>Masa Ayırt</h3>
+                    <p>@Model[0].Phone</p>
+                </div>
+            </div>
+            <div class="col-lg-5" data-aos="fade-up" data-aos-delay="250">
+                <div class="content ps-0 ps-lg-5">
+                    <p class="fst-italic">
+                        @Model[0].Description
+                    </p>
+                    <ul>
+                        <li><i class="bi bi-check-circle-fill"></i> <span>Restoranımız, taze malzemelerle hazırlanan lezzetli yemekler sunar.</span></li>
+                        <li><i class="bi bi-check-circle-fill"></i> <span>Sıcak atmosferimizle misafirlerimize keyifli bir deneyim yaşatırız.</span></li>
+                        <li><i class="bi bi-check-circle-fill"></i> <span>Kalite ve memnuniyet bizim için her zaman önceliklidir.</span></li>
+                    </ul>
+                    <p>
+                        Lezzetin kalbine hoş geldiniz! Restoranımızda her tabak, 
+                        özenle seçilmiş malzemeler ve ustalıkla hazırlanmış tariflerle buluşur. 
+                    </p>
+
+                    <div class="position-relative mt-4">
+                        <img src="@Model[0].VideoCoverImageUrl" class="img-fluid" alt="">
+                        <a href="@Model[0].VideoUrl" class="glightbox pulsating-play-btn"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

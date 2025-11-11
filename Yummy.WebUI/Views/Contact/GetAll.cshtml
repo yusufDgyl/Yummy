@@ -1,0 +1,62 @@
+﻿@model List<Yummy.WebUI.Dtos.Contact.ContactDto>
+
+@{
+	ViewData["Title"] = "GetAll";
+	Layout = "~/Views/AdminLayout/Index.cshtml";
+	int count = Model.Count;
+
+}
+
+<section class="section">
+	<div class="section-body">
+		<div class="row">
+			<div class="col-12 col-md-12 col-lg-12">
+				<div class="card">
+					<div class="card-header">
+						<h4>İletişim Bilgileri</h4>
+					</div>
+					<div class="card-body">
+						<table class="table">
+							<thead>
+								<tr>
+									<th scope="col">Lokasyon</th>
+									<th scope="col">Adres</th>
+									<th scope="col">Telefon</th>
+									<th scope="col">Email</th>
+									<th scope="col">Çalışma Saatleri</th>
+									<th scope="col">Güncelle</th>
+									<th scope="col">Sil</th>
+								</tr>
+							</thead>
+							<tbody>
+								@foreach (var item in Model)
+								{
+									<tr>
+										<td>
+											@(item.MapLocation?.Length > 50 ? item.MapLocation.Substring(0, 30) + "..." : item.MapLocation)
+										</td>
+										<td>@item.Address </td>
+										<td>@item.Phone </td>
+										<td>@item.Email </td>
+										<td>@item.OpenHours </td>
+										<td><a asp-action="Update" asp-route-id="@item.ContactId" class="btn btn-success">Güncelle</a></td>
+										<td><a asp-action="Delete" asp-route-id="@item.ContactId" class="btn btn-danger">Sil</a></td>
+									</tr>
+								}
+							</tbody>
+						</table>
+						<td>
+							@if (count == 0)
+							{
+								<a href="/Contact/Add" class="btn btn-info">İletişim Bilgilerini Ekle</a>
+							}
+						</td>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+

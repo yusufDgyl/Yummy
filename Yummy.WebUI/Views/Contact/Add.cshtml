@@ -1,0 +1,48 @@
+﻿@model Yummy.WebUI.Dtos.Contact.AddContactDto
+
+@{
+    ViewData["Title"] = "Add";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>İletişim Bilgisi Ekle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            <label>Lokasyon</label>
+                            <input type="text" asp-for="MapLocation" class="form-control" />
+                            <br />
+                            <label>Adres</label>
+                            <input type="text" asp-for="Address" class="form-control" />
+                            <br />
+                            <label>Email</label>
+                            <input type="text" asp-for="Email" class="form-control" />
+                            <br />
+                            <label>Telefon</label>
+                            <input type="tel" asp-for="Phone" class="form-control" />
+                            <br />
+                            <label>Çalışma Saatleri</label>
+                            <input type="text" asp-for="OpenHours" class="form-control" />
+                            <br />
+                            <button class="btn btn-primary">İletişim Bilgisi Ekle</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+

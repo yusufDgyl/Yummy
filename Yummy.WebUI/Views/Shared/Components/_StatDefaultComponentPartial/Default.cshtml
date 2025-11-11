@@ -1,0 +1,43 @@
+﻿@model Yummy.WebUI.Dtos.Stat.StatDto
+
+<section id="stats" class="stats section dark-background">
+
+    <img src="/Yummy/assets/img/stats-bg.jpg" alt="" data-aos="fade-in">
+
+    <div class="container position-relative" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item text-center w-100 h-100">
+                    <span data-purecounter-start="0" data-purecounter-end="@Model.Bookings" data-purecounter-duration="1" class="purecounter"></span>
+                    <p>Rezervasyon</p>
+                </div>
+            </div><!-- End Stats Item -->
+
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item text-center w-100 h-100">
+                    <span data-purecounter-start="0" data-purecounter-end="@Model.Events" data-purecounter-duration="1" class="purecounter"></span>
+                    <p>Etkinliklerimiz</p>
+                </div>
+            </div><!-- End Stats Item -->
+
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item text-center w-100 h-100">
+                    <span data-purecounter-start="0" data-purecounter-end="@Model.Customers" data-purecounter-duration="1" class="purecounter"></span>
+                    <p>Misafir Ağırladık</p>
+                </div>
+            </div><!-- End Stats Item -->
+
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item text-center w-100 h-100">
+                    <span data-purecounter-start="0" data-purecounter-end="@Model.Workers" data-purecounter-duration="1" class="purecounter"></span>
+                    <p>Çalışan</p>
+                </div>
+            </div><!-- End Stats Item -->
+
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,20 @@
+﻿<section id="menu" class="menu section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Menümüz</h2>
+        <p><span>Yummy'nin menüsüne</span> <span class="description-title">Göz at</span></p>
+    </div><!-- End Section Title -->
+
+    <div class="container">
+
+        @await Component.InvokeAsync("_MenuCategoryDefaultComponentPartial")
+
+
+        @await Component.InvokeAsync("_MenuProductDefaultComponentPartial")
+
+
+
+    </div>
+
+</section>
