@@ -82,5 +82,15 @@ namespace Yummy.WebApi.Controllers
         {
             return Ok(_bookingService.GetBookingStats());
         }
+        [HttpGet("GetPaged")]
+        public IActionResult GetPaged(int page , int pageSize , string? sort , string? search)
+        {
+            return Ok(_bookingService.FilteredSortedItems(page, pageSize, sort, search));   
+        }
+        [HttpPut("ChangeStatus/{id}")]
+        public IActionResult ChangeStatus(int id, ChangeBookingStatusDto dto)
+        { 
+            return Ok(_bookingService.ChangeStatus(id,dto));
+        }
     }
 }

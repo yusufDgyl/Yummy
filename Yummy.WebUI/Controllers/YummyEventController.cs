@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Yummy.WebUI.Dtos.YummyEvent;
 
 namespace Yummy.WebUI.Controllers
 {
+    [Authorize]
     public class YummyEventController : Controller
     {
         private IHttpClientFactory _httpClientFactory;

@@ -1,0 +1,43 @@
+﻿@model Yummy.WebUI.Dtos.User.AddUserDto
+
+@{
+    ViewData["Title"] = "Add";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Kullanıcı Ekle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            <label>Kullanıcı Adı</label>
+                            <input type="text" asp-for="UserName" class="form-control" />
+                            <br />
+                            <label>Şifre</label>
+                            <input type="password" asp-for="Password" class="form-control" />
+                            <br />
+                            <label>Kullanıcı Rol</label>
+                            <input type="text" asp-for="Role" class="form-control" />
+                            <br />
+                            <button class="btn btn-primary">Kullanıcı Ekle</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+

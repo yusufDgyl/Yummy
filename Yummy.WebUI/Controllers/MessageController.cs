@@ -6,7 +6,8 @@ using Yummy.WebUI.Dtos.Message;
 
 namespace Yummy.WebUI.Controllers
 {
-	public class MessageController : Controller
+    [Authorize]
+    public class MessageController : Controller
 	{
 		private IHttpClientFactory _httpClientFactory;
 

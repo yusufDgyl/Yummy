@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using System.Text;
 using Yummy.WebUI.Dtos.About;
@@ -6,6 +7,7 @@ using Yummy.WebUI.Dtos.Category;
 
 namespace Yummy.WebUI.Controllers
 {
+	[Authorize]
 	public class AboutController : Controller
 	{
 		private IHttpClientFactory _httpClientFactory;

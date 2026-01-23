@@ -1,0 +1,98 @@
+﻿@model Yummy.WebUI.Dtos.Product.GetPagedProduct
+
+@{
+	ViewData["Title"] = "GetAll";
+	Layout = "~/Views/AdminLayout/Index.cshtml";
+	var count = (Model.Page - 1) * Model.PageSize; // Her sayfada 1'den başlamasın diye
+	int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+}
+
+
+
+
+<section class="section">
+	<div class="section-body">
+		<div class="row">
+			<div class="col-12 col-md-12 col-lg-12">
+				<div class="card">
+
+					<div class="card-header d-flex justify-content-between align-items-center">
+						<h4 class="mb-0">Ürünler</h4>
+
+						<form method="get" asp-action="GetPaged" class="d-flex" style="gap: 10px;">
+							<select class="form-control" name="categoryId" onchange="this.form.submit()" style="min-width:220px;">
+								<option value="">📂 Tüm Kategoriler</option>
+								@foreach (var cat in ViewBag.Categories as List<Yummy.WebUI.Dtos.Category.CategoryDto>)
+								{
+									<option value="@cat.CategoryId" selected="@(Model.CategoryId == cat.CategoryId)">
+										@cat.Name
+									</option>
+								}
+							</select>
+						</form>
+					</div>
+					<div class="card-body p-4"> 
+						<table class="table table-striped">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>Ürün Adı</th>
+									<th>Ürün Fiyatı</th>
+									<th>Kategori Adı</th>
+									<th>Güncelle</th>
+									<th>Sil</th>
+								</tr>
+							</thead>
+							<tbody>
+								@foreach (var item in Model.Data)
+								{
+									count++;
+									<tr>
+										<td>@count</td>
+										<td>@item.Name</td>
+										<td>@item.Price</td>
+										<td>@item.CategoryName</td>
+										<td>
+											<a asp-action="Update" asp-route-id="@item.ProductId" class="btn btn-success">Güncelle</a>
+										</td>
+										<td>
+											<a href="/Product/Delete/@item.ProductId" class="btn btn-danger">Sil</a>
+										</td>
+									</tr>
+								}
+							</tbody>
+						</table>
+
+						<!-- Ürün Ekle Butonu -->
+						<a href="/Product/Add" class="btn btn-info mb-3">Ürün Ekle</a>
+
+						<!-- SAYFALAMA ALANI -->
+						<nav>
+							<ul class="pagination">
+								<!-- Önceki -->
+								<li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+									<a class="page-link" href="/Product/GetPaged?page=@(Model.Page - 1)&categoryId=@Model.CategoryId">Önceki</a>
+								</li>
+
+								@for (int i = 1; i <= totalPages; i++)
+								{
+									<li class="page-item @(Model.Page == i ? "active" : "")">
+										<a class="page-link" href="/Product/GetPaged?page=@i&categoryId=@Model.CategoryId">@i</a>
+									</li>
+								}
+
+								<!-- Sonraki -->
+								<li class="page-item @(Model.Page == totalPages ? "disabled" : "")">
+									<a class="page-link" href="/Product/GetPaged?page=@(Model.Page + 1)&categoryId=@Model.CategoryId">Sonraki</a>
+								</li>
+							</ul>
+						</nav>
+					</div>
+						
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

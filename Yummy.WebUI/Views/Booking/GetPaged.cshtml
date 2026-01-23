@@ -1,0 +1,99 @@
+﻿@model Yummy.WebUI.Dtos.Booking.GetPagedBooking
+
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="section">
+    <div class="section-body">
+        <div class="card">
+
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Rezervasyonlar</h4>
+
+                <div class="search-wrapper">
+                    <i class="fa fa-search search-icon"></i>
+                    <input type="text"
+                           id="searchInput"
+                           class="search-input"
+                           placeholder="İsim ara..."
+                           value="@Model.Search" />
+                </div>
+            </div>
+
+            <div class="card-body p-4">
+                <div id="booking-results">
+                    @await Html.PartialAsync("_BookingTable", Model)
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Toast div; mesajı JSON olarak saklıyoruz -->
+<div id="toast-message"
+     data-msg='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["Message"] ?? null))'
+     style="display:none; position:fixed; bottom:20px; right:20px;
+            background:#333; color:white; padding:12px 20px;
+            border-radius:8px; z-index:9999;">
+</div>
+
+
+<style>
+
+    .search-wrapper {
+        position: relative;
+        width: 280px;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 10px 40px 10px 42px;
+        border: 1px solid #e3e6ed;
+        border-radius: 12px;
+        background: #fff;
+        font-size: 14px;
+        transition: 0.25s;
+        outline: none;
+        color: #4b4b4b;
+    }
+
+        .search-input::placeholder {
+            color: #b6b7bc;
+        }
+
+        .search-input:focus {
+            border-color: #6c5ce7;
+            box-shadow: 0px 0px 8px rgba(108, 92, 231, 0.25);
+            background: #fff;
+        }
+
+    .search-icon {
+        position: absolute;
+        font-size: 16px;
+        top: 50%;
+        left: 14px;
+        color: #a6a8ad;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .search-input:focus + .search-icon,
+    .search-wrapper:hover .search-icon {
+        color: #6c5ce7;
+    }
+</style>
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- AJAX SEARCH + PAGING -->
+<script src="~/js/PagingFilteringSorting.js"></script>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="~/js/ToastMessageBookingStatus.js" asp-append-version="true"></script>
+
+

@@ -1,0 +1,42 @@
+﻿@model Yummy.WebUI.Dtos.User.UpdateUserDto
+
+@{
+    ViewData["Title"] = "Update";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Kullanıcı Bilgilerini Güncelle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="Update" method="post">
+                            <input type="hidden" asp-for="UserId" />
+                            <label>Kullanıcı Adı</label>
+                            <input type="text" asp-for="UserName" class="form-control" />
+                            <br />
+                            <label>Şifre</label>
+                            <input type="text" asp-for="Password" class="form-control" />
+                            <br />
+                            <label>Rol</label>
+                            <input type="text" asp-for="Role" class="form-control" />
+                            <br />
+                            <button type="submit" class="btn btn-success">Kullanıcı Bilgilerini Güncelle</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+

@@ -23,6 +23,7 @@ namespace Yummy.WebApi.Context
         DbSet<YummyEvent> YummyEvents{ get; set; }
         DbSet<Notification> Notifications{ get; set; }
         DbSet<About> Abouts{ get; set; }
+        DbSet<User> Users{ get; set; }
 
     }
 }

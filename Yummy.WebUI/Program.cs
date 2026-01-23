@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -5,6 +7,19 @@ builder.Services.AddControllersWithViews();
 
 // IHttpClientFactory için DI eklemesi
 builder.Services.AddHttpClient();
+
+builder.Services.AddAuthentication(options =>
+{
+	options.DefaultAuthenticateScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+	options.DefaultChallengeScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+	options.DefaultSignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+})
+.AddCookie(options =>
+{
+	options.Cookie.Name = "AuthToken";
+	options.LoginPath = "/AdminLogin/Login";
+	options.AccessDeniedPath = "/Dashboard/Index";
+});
 
 
 var app = builder.Build();
@@ -22,6 +37,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

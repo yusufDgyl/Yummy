@@ -1,0 +1,65 @@
+﻿@model Yummy.WebUI.Dtos.Booking.GetPagedBooking
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>İsim Soyisim</th>
+            <th>Rezervasyon Tarihi</th>
+            <th>Rezervasyon Saati</th>
+            <th>Kişi Sayısı</th>
+            <th>Durum</th>
+            <th>Güncelle</th>
+            <th>Sil</th>
+            <th>Onayla</th>
+            <th>Beklet</th>
+            <th>İptal Et</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @{
+            int count = (Model.Page - 1) * Model.PageSize;
+        }
+
+        @foreach (var item in Model.Data)
+        {
+            count++;
+            <tr>
+                <td>@count</td>
+                <td>@item.NameSurname</td>
+                <td>@item.BookingDate.ToShortDateString()</td>
+                <td>@item.BookingTime</td>
+                <td>@item.CountOfPeople</td>
+                <td>@item.BookingStatus</td>
+                <td><a asp-action="Update" asp-route-id="@item.BookingId" asp-route-page="@Model.Page" asp-route-sort="@Model.Sort" asp-route-search="@Model.Search" class="btn btn-sm btn-success">Güncelle</a></td>
+                <td><a asp-action="Delete" asp-route-id="@item.BookingId" class="btn btn-sm btn-danger">Sil</a></td>
+                <td><a asp-action="Accept" asp-route-id="@item.BookingId" class="btn btn-sm btn-info">Onayla</a></td>
+                <td><a asp-action="Wait" asp-route-id="@item.BookingId" class="btn btn-sm btn-warning">Beklet</a></td>
+                <td><a asp-action="Cancel" asp-route-id="@item.BookingId" class="btn btn-sm btn-dark">İptal Et</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Pagination -->
+<nav>
+    <ul class="pagination justify-content-center">
+        <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+            <a class="page-link booking-page" data-page="@(Model.Page - 1)">Önceki</a>
+        </li>
+
+        @for (int i = 1; i <= Math.Ceiling((double)Model.TotalCount / Model.PageSize); i++)
+        {
+            <li class="page-item @(Model.Page == i ? "active" : "")">
+                <a class="page-link booking-page" data-page="@i">@i</a>
+            </li>
+        }
+
+        <li class="page-item @(Model.Page == Math.Ceiling((double)Model.TotalCount / Model.PageSize) ? "disabled" : "")">
+            <a class="page-link booking-page" data-page="@(Model.Page + 1)">Sonraki</a>
+        </li>
+    </ul>
+</nav>
+
+

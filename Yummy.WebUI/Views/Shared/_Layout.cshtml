@@ -7,8 +7,48 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Yummy.WebUI.styles.css" asp-append-version="true" />
+
+    <style>
+        #custom-toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #fff;
+            min-width: 240px;
+            max-width: 340px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all .35s ease;
+            z-index: 9999;
+        }
+
+        .toast-show {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        #toast-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+    </style>
+
+
 </head>
 <body>
+    <div id="custom-toast" class="toast-hidden">
+        <div id="toast-icon"></div>
+        <span id="toast-message"></span>
+    </div>
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
@@ -47,6 +87,9 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
 
+
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

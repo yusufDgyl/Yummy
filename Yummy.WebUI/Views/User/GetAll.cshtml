@@ -1,0 +1,54 @@
+﻿@model List<Yummy.WebUI.Dtos.User.UserDto>
+
+@{
+	ViewData["Title"] = "GetAll";
+	Layout = "~/Views/AdminLayout/Index.cshtml";
+	int count = 0;
+}
+
+<section class="section">
+	<div class="section-body">
+		<div class="row">
+			<div class="col-12 col-md-12 col-lg-12">
+				<div class="card">
+					<div class="card-header">
+						<h4>Admin Paneli Kullanıcıları</h4>
+					</div>
+					<div class="card-body">
+						<table class="table">
+							<thead>
+								<tr>
+									<th scope="col">#</th>
+									<th scope="col">İsim Soyisim</th>
+									<th scope="col">Rol</th>
+									<th scope="col">Güncelle</th>
+									<th scope="col">Sil</th>
+								</tr>
+							</thead>
+							<tbody>
+								@foreach (var item in Model)
+								{
+									count++;
+									<tr>
+										<td>@count</td>
+										<td>@item.UserName </td>
+										<td>@item.Role </td>
+										<td><a asp-action="Update" asp-route-id="@item.UserId" class="btn btn-success">Güncelle</a></td>
+										<td><a asp-action="Delete" asp-route-id="@item.UserId" class="btn btn-danger">Sil</a></td>
+									</tr>
+								}
+							</tbody>
+						</table>
+						<td>
+							<a href="/User/Add" class="btn btn-info">Kullanıcı ekle</a>
+						</td>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+
+

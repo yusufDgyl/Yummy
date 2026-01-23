@@ -8,6 +8,10 @@ Proje,Murat Yücedað’ýn API Proje Kampý serisi temel alýnarak geliþtirilmiþ olup,
 ek olarak:
 - **Form üzerinden AJAX ile veri ekleme**,
 - **Dinamik frontend entegrasyonu**  
+- **Authentication ve Authorization iþlemleri yapýlmýþtýr**
+- **Pageging ve Filtering iþlemleri yapýlmýþtýr**
 özellikleriyle geniþletilmiþtir.
 
-Henüz admin giriþ ekraný ve güvenlik iþlemleri tamamlanmamýþtýr; bu alanlar proje yol haritasýnda yer almaktadýr.
+admin giriþ bilgileri:
+yusuf
+123

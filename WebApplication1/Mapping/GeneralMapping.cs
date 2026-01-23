@@ -12,6 +12,7 @@ using Yummy.WebApi.Dtos.Notification;
 using Yummy.WebApi.Dtos.Product;
 using Yummy.WebApi.Dtos.Stat;
 using Yummy.WebApi.Dtos.Testimonial;
+using Yummy.WebApi.Dtos.User;
 using Yummy.WebApi.Dtos.YummyEvent;
 using Yummy.WebApi.Entities;
 
@@ -78,6 +79,10 @@ namespace Yummy.WebApi.Mapping
             CreateMap<Contact, GetContactDto>().ReverseMap();
             CreateMap<Contact, UpdateContactDto>().ReverseMap();
             CreateMap<Contact, AddContactDto>().ReverseMap();
+
+            CreateMap<User, AddUserDto>().ReverseMap();
+            CreateMap<User, GetUserDto>().ReverseMap();
+            CreateMap<User, UpdateUserDto>().ReverseMap();
 
         }
     }
